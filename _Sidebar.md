@@ -1,1 +1,1 @@
-- MERN Enterprise Search Wiki
+- [Welcome to my Wiki pages!](https://github.com/ThomPoppins/MERN-Enterprise-Search/wiki)
