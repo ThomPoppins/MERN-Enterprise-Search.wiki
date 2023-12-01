@@ -1,29 +1,6 @@
 # Release notes
 
-- [Release notes](#release-notes)
-- [Version v0.0.3 Release Notes](#version-v003-release-notes)
-  - [Get a small impression](#get-a-small-impression)
-  - [New Features](#new-features)
-    - [Basic Search Functionality](#basic-search-functionality)
-    - [Image Cropping](#image-cropping)
-    - [Company Logo Cropping](#company-logo-cropping)
-    - [Professions in Company Schema](#professions-in-company-schema)
-    - [Storybook Integration](#storybook-integration)
-    - [Testing](#testing)
-    - [Animations](#animations)
-    - [Co-Ownership Invites](#co-ownership-invites)
-  - [Pending issues](#pending-issues)
-- [Version v0.0.2 Release Notes](#version-v002-release-notes)
-  - [Backend server CDN for static files](#backend-server-cdn-for-static-files)
-  - [File Upload](#file-upload)
-  - [Version v0.0.1 Release Notes](#version-v001-release-notes)
-    - [Registering an Account](#registering-an-account)
-    - [Logging In](#logging-in)
-    - [Company Registration and Ownership](#company-registration-and-ownership)
-      - [How to Register a Company](#how-to-register-a-company)
-      - [How to Add a Co-owner to a Company](#how-to-add-a-co-owner-to-a-company)
-
-# Version v0.0.3 Release Notes
+# Version v0.0.3
 
 ## Get a small impression
 
