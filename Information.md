@@ -1,4 +1,4 @@
-# :rocket: MERN-Enterprise-Search 
+# :rocket: MERN-Enterprise-Search
 
 ## Application Description
 
@@ -117,83 +117,83 @@ After the image is uploaded and saved, a corresponding Image "document" (entry) 
 **Source:** _[/backend/routes/uploadRoute.js](https://github.com/ThomPoppins/MERN_STACK_PROJ./blob/main/backend/routes/uploadRoute.js)_
 
 ```javascript
-import { Image } from '../models/imageModel.js'
-import express from 'express'
-import mongoose from 'mongoose'
-import multer from 'multer'
+import { Image } from "../models/imageModel.js";
+import express from "express";
+import mongoose from "mongoose";
+import multer from "multer";
 
-const router = express.Router()
+const router = express.Router();
 
 // Create Multer storage configuration
 const storage = multer.diskStorage({
   // `destination` is the folder where the uploaded file will be stored.
   destination(request, file, callback) {
-    callback(null, './public/uploads/images')
+    callback(null, "./public/uploads/images");
   },
 
   fileFilter(request, file, callback) {
     // Accept images only.
     if (!file.originalname.match(/\.(jpg|jpeg|png|gif)$/)) {
       // Send status 400 response if the file is not an image and a (error) message to inform the client.
-      return callback(new Error('Only images allowed!'))
+      return callback(new Error("Only images allowed!"));
     }
     // Image file is accepted. Pass `true` to the callback.
-    callback(null, true)
+    callback(null, true);
   },
 
   // Filename is the name of the uploaded file.
   filename(request, file, callback) {
     // The file name will be the original name of the uploaded file with a timestamp.
-    const fileName = file.originalname.split('.')[0]
-    const fileExtension = file.originalname.split('.')[1]
-    const timestamp = Date.now()
+    const fileName = file.originalname.split(".")[0];
+    const fileExtension = file.originalname.split(".")[1];
+    const timestamp = Date.now();
     // `callback` is used to pass the file name to multer.
-    callback(null, `${fileName}-${timestamp}.${fileExtension}`)
+    callback(null, `${fileName}-${timestamp}.${fileExtension}`);
   },
-})
+});
 
 // Create multer instance with the storage configuration.
-const upload = multer({ storage })
+const upload = multer({ storage });
 
 // The POST image upload route uses Multer middleware as you can see, the Multer object is provided as second argument.
 // Multer will first process the request and pass on the result to the 3rd argument function of the route
-router.post('/image', upload.single('image'), async (request, response) => {
+router.post("/image", upload.single("image"), async (request, response) => {
   if (!request.file) {
-    console.log('No image file. `request`: ', request)
+    console.log("No image file. `request`: ", request);
 
     return response.status(400).send({
-      message: 'No image uploaded.',
-    })
+      message: "No image uploaded.",
+    });
   }
 
   // Prepare response object to send to client with image path and database Image._id.
   const responseObj = {
-    message: 'Image uploaded successfully!',
+    message: "Image uploaded successfully!",
     imagePath: request.file.path,
     imageId: new mongoose.Types.ObjectId(),
-  }
+  };
 
   // Create Instance of Image model with the image path to safe as document in the MongoDB Image collection
   const image = new Image({
     path: request.file.path,
-  })
+  });
 
   // Save new Image document to database
   await image
     .save()
     .then((result) => {
-      responseObj.imageId = result._id
+      responseObj.imageId = result._id;
     })
     .catch((error) =>
       response.status(500).send({
         message: `Error saving image to database! ${error.message}`,
-      }),
-    )
+      })
+    );
 
-  return response.status(200).send(responseObj)
-})
+  return response.status(200).send(responseObj);
+});
 
-export default router
+export default router;
 ```
 
 After successfully saving the new Image entry (document) to the database, MongoDB responds with the Image document ID, which will immediately be saved to the User document(of the currently logged in user of course) so it will be always be certain where the image is. Securely saved on the backend server with the file location saved to the database with it's Image ID saved in the corresponding User document.
@@ -208,7 +208,7 @@ Express.js can serve static files using **Express.static("public_directory")**.
 
 ```javascript
 // Use .static() and configure the /public folder for hosting static resources as CDN for images and other files.
-app.use(express.static('public'))
+app.use(express.static("public"));
 ```
 
 > **Note:** All URL's to the files in the public directory have a similar URL structure. An image within the public static files directory with path **public_static_files_dir/uploads/images/137917151-1699497672476.jpg** can be accessed on URL _backend-server-domain.com/uploads/images/137917151-1699497672476.jpg_.
@@ -292,28 +292,28 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: true,
       unique: true,
-      default: '',
+      default: "",
     },
     email: {
       type: String,
       required: true,
       unique: true,
-      default: '',
+      default: "",
     },
     hashedPassword: {
       type: String,
       required: true,
-      default: '',
+      default: "",
     },
     firstName: {
       type: String,
       required: true,
-      default: '',
+      default: "",
     },
     lastName: {
       type: String,
       required: true,
-      default: '',
+      default: "",
     },
     gender: {
       type: String,
@@ -321,11 +321,11 @@ const userSchema = new mongoose.Schema(
     },
     profilePicture: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'Image',
+      ref: "Image",
     },
   },
-  { timestamps: true },
-)
+  { timestamps: true }
+);
 ```
 
 **Mongoose `User` model:**
@@ -339,7 +339,7 @@ const userSchema = new mongoose.Schema(
 
 ```javascript
 // Instantiate User model
-const User = mongoose.model('User', userSchema)
+const User = mongoose.model("User", userSchema);
 ```
 
 ### Companies
@@ -380,11 +380,11 @@ All form input fields in my application have to be validated. I've written my ow
 
 ```javascript
 const emailValidator = (email) => {
-  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/u
-  return regex.test(email)
-}
+  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/u;
+  return regex.test(email);
+};
 
-export default emailValidator
+export default emailValidator;
 ```
 
 **Invalid value notifications:**
@@ -654,16 +654,16 @@ I've connected the backend application to the KvK test API for validation of com
 **Source:** _[/backend/routes/kvkRoute.js](https://github.com/ThomPoppins/MERN_STACK_PROJ./blob/main/backend/routes/kvkRoute.js)_
 
 ```javascript
-import { getKvkData } from '../controllers/kvkController.js'
-import express from 'express'
-import cors from 'cors'
+import { getKvkData } from "../controllers/kvkController.js";
+import express from "express";
+import cors from "cors";
 
-const router = express.Router()
+const router = express.Router();
 
 // GET route to get KvK data from the KvK API by KvK number
-router.get('/', cors(), getKvkData)
+router.get("/", cors(), getKvkData);
 
-export default router
+export default router;
 ```
 
 **KvK controller for handling request:**
@@ -671,13 +671,13 @@ export default router
 **Source:** _[/backend/controllers/kvkController.js](https://github.com/ThomPoppins/MERN_STACK_PROJ./blob/main/backend/controllers/kvkController.js)_
 
 ```javascript
-import axios from 'axios'
-import fs from 'fs'
-import https from 'https'
-import { KVK_TEST_API_KEY } from '../config.js'
+import axios from "axios";
+import fs from "fs";
+import https from "https";
+import { KVK_TEST_API_KEY } from "../config.js";
 
 const PATH_TO_KVK_API_CERTIFICATE_CHAIN_RELATIVE_TO_INDEX_APP =
-  './certs/kvkApi/Private_G1_chain.pem'
+  "./certs/kvkApi/Private_G1_chain.pem";
 
 // Function to get data from the KVK API
 export const getKvkData = async (request, response) => {
@@ -687,7 +687,7 @@ export const getKvkData = async (request, response) => {
       // Get the certificate chain from the file system
       certificateChain = fs.readFileSync(
         PATH_TO_KVK_API_CERTIFICATE_CHAIN_RELATIVE_TO_INDEX_APP,
-        'utf8',
+        "utf8"
       ),
       // Create an https agent with the certificate chain
       // https://nodejs.org/api/https.html#https_https_request_options_callback
@@ -702,21 +702,21 @@ export const getKvkData = async (request, response) => {
             apikey: KVK_TEST_API_KEY,
           },
           httpsAgent: agent,
-        },
-      )
+        }
+      );
 
     // Send status 200 response and the data to the client
-    return response.status(200).json(data)
+    return response.status(200).json(data);
   } catch (error) {
-    console.log('Error in GET /kvk: ', error)
+    console.log("Error in GET /kvk: ", error);
     // If the error is a 400 error, send a 400 response with the error message
     if (error.response.status === 400) {
-      return response.status(400).send({ message: error.message })
+      return response.status(400).send({ message: error.message });
     }
     // Else, send a 500 response with the error message
-    return response.status(500).send({ message: error.message })
+    return response.status(500).send({ message: error.message });
   }
-}
+};
 ```
 
 For now, only number validation is enough, but in the future also the company name, owners and other company details will be verified against this API to rule out the need for human verification as much as possible to safe costs and make the user experience a much faster because users can get started with their company in the application right away without having to wait for a manual verification of their business.
@@ -1053,8 +1053,8 @@ const companySchema = new mongoose.Schema(
   {
     // ... (all schema fields are defined here)
   },
-  { timestamps: true },
-)
+  { timestamps: true }
+);
 ```
 
 > **Note:** To see the complete code of the `Company` schema instantiation with all fields [here](https://github.com/ThomPoppins/MERN_STACK_PROJ./blob/main/backend/models/companyModel.js).
@@ -1063,7 +1063,7 @@ const companySchema = new mongoose.Schema(
 
 ```javascript
 // Instantiate `Company` model
-const Company = mongoose.model('Company', companySchema)
+const Company = mongoose.model("Company", companySchema);
 ```
 
 #### Edit company
@@ -1158,38 +1158,38 @@ const inviteSchema = new mongoose.Schema(
   {
     senderId: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'User',
+      ref: "User",
       required: true,
     },
     receiverId: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'User',
+      ref: "User",
       required: true,
     },
     kind: {
       type: String,
       required: true,
-      default: 'other',
+      default: "other",
     },
     companyId: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'Company',
+      ref: "Company",
     },
     status: {
       type: String,
       required: true,
-      default: 'pending',
+      default: "pending",
     },
   },
-  { timestamps: true },
-)
+  { timestamps: true }
+);
 ```
 
 **Model:**
 
 ```javascript
 // Create `Invite` model from `inviteSchema`
-const Invite = mongoose.model('Invite', inviteSchema)
+const Invite = mongoose.model("Invite", inviteSchema);
 ```
 
 This was the visual demo for now, I will update this later on, so come back in a while to check it out!
@@ -1215,21 +1215,21 @@ To run this application locally, follow these steps:
      ```javascript
      // backend/config.js
      // port for the server to listen on
-     export const PORT = 5555
+     export const PORT = 5555;
 
      // YOUR MongoDB database connection URL (if you want to test this application without creating your own database,
      // contact me at thompoppins@gmail.com, I'll provide you with a database URL)
      export const mongoDBURL =
-       'mongodb+srv://exampleuser:examplepasswork@example-mern-stack-project.xhvmidl.mongodb.net/?retryWrites=true&w=majority'
+       "mongodb+srv://exampleuser:examplepasswork@example-mern-stack-project.xhvmidl.mongodb.net/?retryWrites=true&w=majority";
 
      // Secret key for JWT signing and encryption (just generate a random string or keep it like it is for testing purposes)
-     export const JWT_SECRET = 'yoursecretkey'
+     export const JWT_SECRET = "yoursecretkey";
 
      // TEST API key for KVK API (also required)
-     export const KVK_TEST_API_KEY = 'l7xx1f2691f2520d487b902f4e0b57a0b197'
+     export const KVK_TEST_API_KEY = "l7xx1f2691f2520d487b902f4e0b57a0b197";
 
      // PROD API key for KVK API (also required)
-     export const KVK_PROD_API_KEY = ''
+     export const KVK_PROD_API_KEY = "";
      ```
 
 3. **Set Up Frontend Configuration**:
@@ -1240,10 +1240,10 @@ To run this application locally, follow these steps:
 
      ```javascript
      // frontend/config.js
-     export const BACKEND_URL = 'http://localhost:5555'
+     export const BACKEND_URL = "http://localhost:5555";
      // Disable company validation by KVK API (If you want to test the KVK company validation, mail me at thompoppins@gmail.com for
      // instructions how to set this up.)
-     export const TEST_KVK_API = false
+     export const TEST_KVK_API = false;
      ```
 
 4. **Install Dependencies**:
@@ -1436,7 +1436,6 @@ Redux is a state management library that is often used in conjunction with React
 
 - **Ecosystem integration:** React and Redux have large and active ecosystems of libraries and tools, making it easy to integrate with other technologies and solve common problems.
 
-
 ### Backend
 
 In the backend, I've set up RESTful API endpoints to create, read, update, and delete documents from collections. These collections are defined and configured in the `/backend/models` folder, ensuring a structured and organized approach to data management.
@@ -1607,40 +1606,40 @@ I'm using **ES Lint** to get my code up-to-date with strict code standards as mu
 **Source:** _[/backend/.eslint.cjs](https://github.com/ThomPoppins/MERN_STACK_PROJ./blob/main/backend/.eslintrc.cjs)_
 
 ```javascript
-'use strict'
+"use strict";
 
 module.exports = {
   env: {
     browser: true,
     es2021: true,
   },
-  extends: 'eslint:all',
+  extends: "eslint:all",
   overrides: [
     {
       env: {
         node: true,
       },
-      files: ['.eslintrc.{js,cjs}'],
+      files: [".eslintrc.{js,cjs}"],
       parserOptions: {
-        sourceType: 'script',
+        sourceType: "script",
       },
     },
   ],
   parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
+    ecmaVersion: "latest",
+    sourceType: "module",
   },
   rules: {
-    'new-cap': 'off',
-    'no-magic-numbers': 'off',
-    'one-var': 'off',
-    'sort-imports': 'off',
-    'sort-vars': 'off',
-    'sort-keys': 'off',
-    'no-console': 'off',
-    'multiline-comment-style': 'off',
+    "new-cap": "off",
+    "no-magic-numbers": "off",
+    "one-var": "off",
+    "sort-imports": "off",
+    "sort-vars": "off",
+    "sort-keys": "off",
+    "no-console": "off",
+    "multiline-comment-style": "off",
   },
-}
+};
 ```
 
 ### Prettier code formatter
@@ -1910,8 +1909,8 @@ Im using a **Jira** board with 4 swim lanes: TODO, IN PROGRESS, BUSY and DONE to
 - [ ] [MERNSTACK-] Read into [Voy](https://github.com/tantaraio/voy) and see if that can improve a search esperience.
 - [ ] [MERNSTACK-] Implement [Ollama into frontend application like this example.](https://ollama.ai/blog/building-llm-powered-web-apps)
 - [ ] [MERNSTACK-] Generate GIF files from screen records, follow these instructions:
-**START INSTRUCTIONS:**
-****Creating a high-quality GIF within the constraints of a 100MB file size for GitHub involves a balance between duration, quality, and compression. Here's a guide using FFmpeg and Gifski:
+      **START INSTRUCTIONS:**
+      \*\*\*\*Creating a high-quality GIF within the constraints of a 100MB file size for GitHub involves a balance between duration, quality, and compression. Here's a guide using FFmpeg and Gifski:
 
 ### Prerequisites
 
@@ -1964,7 +1963,7 @@ Once satisfied with the quality and size, upload the GIF to your GitHub reposito
 Remember to test the GIF on GitHub to ensure it meets the platform's requirements. If necessary, further optimization may be needed.
 **END INSTRUCTIONS**
 
-- [ ] [MERNSTACK-] Find out if it is possible to run [ONNX Runtime](https://onnxruntime.ai/docs/tutorials/web/build-web-app.html) in the browser as AI model server. Read [0. Get Started Steps](https://onnxruntime.ai/getting-started), [0.5 Install ONNX runtime and read Get Started section](https://onnxruntime.ai/docs/install/)   [1. Build a web application with ONNX Runtime](https://onnxruntime.ai/docs/tutorials/web/build-web-app.html), [2. How to add machine learning to your web application with ONNX Runtime](https://onnxruntime.ai/docs/tutorials/web/) [3. ](info url), [4. ](info url)
+- [ ] [MERNSTACK-] Find out if it is possible to run [ONNX Runtime](https://onnxruntime.ai/docs/tutorials/web/build-web-app.html) in the browser as AI model server. Read [0. Get Started Steps](https://onnxruntime.ai/getting-started), [0.5 Install ONNX runtime and read Get Started section](https://onnxruntime.ai/docs/install/) [1. Build a web application with ONNX Runtime](https://onnxruntime.ai/docs/tutorials/web/build-web-app.html), [2. How to add machine learning to your web application with ONNX Runtime](https://onnxruntime.ai/docs/tutorials/web/) [3. ](info url), [4. ](info url)
 - [ ] [MERNSTACK-]
 - [ ] [MERNSTACK-]
 - [ ] [MERNSTACK-]
@@ -2075,4 +2074,3 @@ Absolutely! Nextra is a great choice for building an informational website. To p
 7. **Incorporate Gamification Elements**: Gamify your website by adding interactive features like badges, points, or progress bars. Users can earn rewards for completing certain actions or reaching milestones on your website.
 
 Remember to consider your target audience and the purpose of your website while incorporating interactive elements. Too many or overly complex interactive features may distract users from the main content. Strive for a balance between interactivity and readability to enhance the overall user experience.
-

@@ -2,7 +2,29 @@
 
 ## :zap: Description
 
-A commercial _FullStack JavaScript_ application in early development, building upon the _MERN stack_ mainly with _React_ (+ _Redux_ state management) on the client side and _ExpressJS_ backend server providing API end points on Node.js for data management between the client and _MongoDB_ database with the NPM _Mongoose_ package (a popular Object Data Modeling (ODM) library) for authenticated data transfer between the backend server and MongoDB database.
+🚀 Hey there! 🌟
+
+Guess what? I'm currently cooking up a **super cool FullStack JavaScript application**, and I'm on the lookout for fellow tech enthusiasts who share my passion for learning and building awesome stuff!
+
+This project started as a fun educational journey for me, but now I'm throwing the doors wide open. Whether you're a self-taught wizard or just getting started, I'm all ears and totally cool if you don't have a treasure trove of certificates. 🧙‍♂️✨
+
+**Picture this:** we're diving deep into the **MERN stack**, dancing with React (yup, we've got Redux for the ultimate state management party) on the client side. Our ExpressJS backend is the backstage maestro, serving up API endpoints on Node.js and making sure our data waltzes seamlessly between the client and MongoDB database. And hey, we've got the NPM Mongoose package – our secret sauce for authenticated data transfer magic! 🎩🐍
+
+This project? Oh, it's not just a project; it's a vision. We're dreaming big – a globally recognized platform that not only elevates lives with killer functionalities but also delivers an experience that's as social and enjoyable as your favorite Friday night plans. 🌎🚀
+
+Sure, the road ahead might be a bit of a rollercoaster, but guess what? I'm psyched about every twist and turn. And I want you to be a part of it!
+
+If you're itching to dive headfirst into this tech wonderland, explore, and make your mark on a project tailor-made for budding developers, I'm sending you a VIP invite. Drop a pull request, toss in your thoughts in the designated tab – heck, even just shoot me a message with your wildest ideas. Your genius is not only welcomed but cherished! 🌈💡
+
+This project is more than just a learning pathway; it's an adventure where we collectively sculpt the path, giving you the freedom to bring your ideas to life with all the support and none of the stress. Oh, and did I mention? **No deadlines!** We're in this for skill development, not racing against the clock.
+
+So, if you're a tech wizard with big dreams, looking to ride this rollercoaster of growth and collaboration, consider this your golden ticket.
+
+**Jump on board now and become a star player in our tech-tastic team!** 🚀✨
+
+Shoot me an email at thompoppins@gmail.com.
+
+Cheers to the adventure ahead! 🚀✨
 
 ## :zap: Table of Contents
 
@@ -10,11 +32,12 @@ A commercial _FullStack JavaScript_ application in early development, building u
   - [:zap: Description](#zap-description)
   - [:zap: Table of Contents](#zap-table-of-contents)
   - [:zap: **Screen Recording:**](#zap-screen-recording)
-    - [:zap: Homepage](#zap-homepage)
-    - [Profile page (with gender specific placeholder profile picture)](#profile-page-with-gender-specific-placeholder-profile-picture)
-    - [Profile picture upload modal](#profile-picture-upload-modal)
-    - [Profile picture preview before upload](#profile-picture-preview-before-upload)
-      - [BLOB image](#blob-image)
+  - [📹 **Simple Guide to Screen Recording:**](#-simple-guide-to-screen-recording)
+    - [🏠 **Homepage Exploration:**](#-homepage-exploration)
+    - [🧑‍💼 **Profile Page Magic:**](#-profile-page-magic)
+    - [🌐 **Uploading Your Profile Pic:**](#-uploading-your-profile-pic)
+    - [🖼️ **Preview Before You Commit:**](#️-preview-before-you-commit)
+    - [🎨 **Decoding BLOB: What's the Binary Large Object?**](#-decoding-blob-whats-the-binary-large-object)
       - [Save image to the backend server](#save-image-to-the-backend-server)
       - [Express.static() as CDN](#expressstatic-as-cdn)
     - [User profile page and data structure](#user-profile-page-and-data-structure)
@@ -87,91 +110,49 @@ I recorded the application functional as it is now, but I was limited to a very 
 
 ![Demo](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/GIF/2023-11-26-Demo-Login-Searh-Invite.gif?raw=true)
 
-### :zap: Homepage
+## 📹 **Simple Guide to Screen Recording:**
 
-**Homepage when user is logged in, will be a working search engine for finding professional people with an expertise.**
+I made a video of how our app works right now, but it's short. Why? Well, the file would be too big for our storage if it were any longer. If you don't see a moving picture below this text, don't fret! It's just a cool GIF showing off our app, but it might take a couple of seconds to load because it's almost 100MB.
 
-![Homepage Search Engine](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/001.png?raw=true)
+![See the Demo](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/GIF/2023-11-26-Demo-Login-Searh-Invite.gif?raw=true)
 
-### Profile page (with gender specific placeholder profile picture)
+### 🏠 **Homepage Exploration:**
 
-**When you register an account your profile is very empty and your profile picture is a placeholder, a male for men and for women a female picture placeholder.**
+When you're logged in, the homepage transforms into a powerful search engine for finding professionals with expertise. It's like a search superpower for users seeking skilled individuals.
 
-![Profile Page Placeholder Profile Picture](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/002.png?raw=true)
+![Search Engine in Action](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/001.png?raw=true)
 
-### Profile picture upload modal
+### 🧑‍💼 **Profile Page Magic:**
 
-**After logging in for the first time, users can click on the`upload` button on the placeholder profile picture for uploading their first profile picture. After clicking the button, a modal will pop up where you can upload a image file by clicking on the `browse...` button and select an image locally from their device.**
+Right after you sign up, your profile is pretty empty, and your profile picture is a stand-in - a male image for guys and a female image for gals.
 
-![Image Upload Modal Pop-Up](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/003.png?raw=true)
+![Profile Placeholder](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/002.png?raw=true)
 
-### Profile picture preview before upload
+### 🌐 **Uploading Your Profile Pic:**
 
-**After selecting a image local from their device, a preview will be shown of what image it would be.**
+Once you log in for the first time, just hit the `upload` button on the placeholder profile picture. A window will pop up, letting you pick an image from your device. Click on `browse...`, and voila! Your picture is ready to roll.
 
-![Profile Picture Modal Preview](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/004.png?raw=true)
+![Upload Modal](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/003.png?raw=true)
 
-If the user wants can he/she still change their mind and choose a different one or cancel the upload because the image is not yet uploaded. The image preview is a Base64 URL encoded image.
+### 🖼️ **Preview Before You Commit:**
 
-#### BLOB image
+After you choose an image from your device, you get a sneak peek. You can change your mind or cancel the upload if the image isn't quite what you had in mind.
 
-> **Definition:** A binary large object (BLOB or blob) is a collection of binary data stored as a single entity. Blobs are typically images, audio or other multimedia objects, though sometimes binary executable code is stored as a blob.
+![Picture Preview](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/004.png?raw=true)
+
+And hey, if you want, you can still swap it out or hit the cancel button before the image is uploaded. Oh, and that preview? It's like a secret code, but for images.
+
+### 🎨 **Decoding BLOB: What's the Binary Large Object?**
+
+Here's the lowdown: a BLOB is a fancy term for a collection of binary data stored as one unit. Usually, it's images, audio, or other cool stuff. Sometimes, even secret binary codes chill out in a BLOB.
 
 ```javascript
 <img src={blobValueString} />
 ```
 
-**Source:** _[/frontend/src/components/users/EditProfilePicture.jsx](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/frontend/src/components/users/EditProfilePictureModal.jsx)_
+**Source:** [_/client/src/components/users/EditProfilePicture.jsx_](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/client/src/components/users/EditProfilePictureModal.jsx)
 
-```javascript
-// Modal to edit user profile picture
-const EditProfilePictureModal = ({ userId, onClose }) => {
-  const [selectedFile, setSelectedFile] = useState()
-  const [preview, setPreview] = useState('')
-
-  // Handle file select
-  const onSelectFile = (e) => {
-    if (!e.target.files || e.target.files.length === 0) {
-      setSelectedFile(undefined)
-      return
-    }
-
-    setSelectedFile(e.target.files[0])
-  }
-
-  // Set the preview image
-  useEffect(() => {
-    if (!selectedFile) {
-      setPreview('')
-      return
-    }
-    // Convert the selected image to a Base64 string and save it to the preview state
-    const objectUrl = URL.createObjectURL(selectedFile)
-    setPreview(objectUrl)
-
-    // Free memory when the preview is closed
-    return () => URL.revokeObjectURL(objectUrl)
-  }, [selectedFile])
-
-  // ... (rest of the component before it's return statement)
-
-  return (
-
-  // ... (start return JSX)
-
-  {selectedFile ? <img
-    alt="Profile Picture"
-    className="mx-auto my-4 w-[350px] h-[350px] object-cover"
-    src={preview} // BLOB image string is set as img src as is.
-  /> : null}
-
-  // ... (end return JSX)
-
-  )
-}
-
-export default EditProfilePictureModal
-```
+In case you're curious about the code behind the scenes, there's a script called `EditProfilePictureModal` that handles all the picture-editing magic. It's like the conductor of the image orchestra.
 
 #### Save image to the backend server
 
@@ -441,7 +422,7 @@ All form input fields in my application have to be validated. I've written my ow
 
 **Example validator:**
 
-**Source:** _[/frontend/utils/validation/emailValidator.js](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/frontend/src/utils/validation/emailValidator.jsx)_
+**Source:** _[/client/utils/validation/emailValidator.js](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/client/src/utils/validation/emailValidator.jsx)_
 
 ```javascript
 const emailValidator = (email) => {
@@ -458,7 +439,7 @@ export default emailValidator;
 
 **Code example communicating invalid values in the UI of company registration page:**
 
-**Source:** _[/frontend/src/pages/companies/RegisterCompany.jsx](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/frontend/src/pages/companies/RegisterCompany.jsx)_
+**Source:** _[/client/src/pages/companies/RegisterCompany.jsx](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/client/src/pages/companies/RegisterCompany.jsx)_
 
 ```javascript
 import React, { useEffect, useState } from 'react'
