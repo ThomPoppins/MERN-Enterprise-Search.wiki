@@ -38,8 +38,14 @@ Cheers to the adventure ahead! 🚀✨
     - [🌐 **Uploading Your Profile Pic:**](#-uploading-your-profile-pic)
     - [🖼️ **Preview Before You Commit:**](#️-preview-before-you-commit)
     - [🎨 **Decoding BLOB: What's the Binary Large Object?**](#-decoding-blob-whats-the-binary-large-object)
-      - [Save image to the backend server](#save-image-to-the-backend-server)
-      - [Express.static() as CDN](#expressstatic-as-cdn)
+  - [Quick Overview](#quick-overview)
+    - [1. Search Functionality](#1-search-functionality)
+  - [Simplified Explanation:](#simplified-explanation)
+    - [Professions in Company Schema](#professions-in-company-schema)
+    - [Storybook Integration](#storybook-integration)
+    - [Testing](#testing)
+    - [Animations](#animations)
+    - [Co-Ownership Invites](#co-ownership-invites)
     - [User profile page and data structure](#user-profile-page-and-data-structure)
       - [`User` schema](#user-schema)
     - [Companies](#companies)
@@ -59,10 +65,10 @@ Cheers to the adventure ahead! 🚀✨
       - [Image Crop](#image-crop)
       - [Company Logo Cropping](#company-logo-cropping)
       - [Professions in Company Profile](#professions-in-company-profile)
-      - [Storybook Integration](#storybook-integration)
-      - [Testing](#testing)
-      - [Animations](#animations)
-      - [Co-Ownership Invites](#co-ownership-invites)
+      - [Storybook Integration](#storybook-integration-1)
+      - [Testing](#testing-1)
+      - [Animations](#animations-1)
+      - [Co-Ownership Invites](#co-ownership-invites-1)
       - [ES Lint and Prettier configuration](#es-lint-and-prettier-configuration)
       - [Upcoming features](#upcoming-features)
     - [Version v0.0.2 Release Notes](#version-v002-release-notes)
@@ -154,110 +160,228 @@ Here's the lowdown: a BLOB is a fancy term for a collection of binary data store
 
 In case you're curious about the code behind the scenes, there's a script called `EditProfilePictureModal` that handles all the picture-editing magic. It's like the conductor of the image orchestra.
 
-#### Save image to the backend server
+## Quick Overview
 
-If the user is sure about it, he/she will click the upload button and now the image will be sent through a form-data object to the backend REST (ExpressJS hosted) POST image upload API end-point, where the image will be recieved by _ExpressJS_, using _Multer_ middleware for disk storage configuration and file handling and saved in a special public static file directory, local on the server storage.
+**Check Out a Sneak Peek**
 
-After the image is uploaded and saved, a corresponding Image "document" (entry) with a filepath will be saved to the MongoDB database in the "images" collection. (A collection is like a database table.)
+Look below this text for a GIF (a kind of moving image) that's loading. After a short wait, you'll see a quick demo of the application in action.
 
-**Source:** _[/backend/routes/uploadRoute.js](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/backend/routes/uploadRoute.js)_
+![Demo](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/GIF/2023-11-26-Demo-Login-Searh-Invite.gif?raw=true)
+
+**Explore New Features**
+
+### 1. Search Functionality
+
+- **Find Companies:** Users can search for companies by their names.
+- **Organized Results:** Search results are neatly displayed in a grid format with company images.
+- **Easy Navigation:** Clicking on a company takes you to a detailed page about that company (Company Profile).
+- **Privacy Control:** If you're a member of the company (owner, employee, admin), you'll see private details on the company profile page.
+
+> **Note:** The search button is only clickable when there's a search input value. Check out the image below for reference:
+
+![Search Field](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/search-001-empty-input.png?raw=true)
+
+> **Ready to Find Pros!**
+
+![Search Query Ready To Find](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/search-002-search-machine-ready.png?raw=true)
+
+> **CSS Grid for Structure**
+
+![Search Results Grid](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/search-003-results.png?raw=true)
+
+![Click Company Result](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/search-004-click-result.png?raw=true)
+
+> **Member Access:**
+
+- **Private Details Revealed:** If you're a member (owner), you'll see private details.
+
+![Company Profile/Details Page](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/search-005-company-profile.png?raw=true)
+
+> **Non-Member Access:**
+
+- **Private Details Hidden:** If you're not a member of the company, private details are hidden.
+
+![Company Private Details Hidden](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/lifeguard003-company-profile-details-with-private-details-hidden-for-general-user-who-is-not-member-of-company.png?raw=true)
+
+**Image Cropping Made Easy**
+
+- **Upload and Crop:**
+  - Users can upload an image and easily crop it by dragging or selecting a file.
+  - The preview shows how the crop will look in a circular shape.
+- **Set as Profile Picture:**
+  - The cropped image becomes the default profile picture.
+- **Download Option:**
+  - After cropping, users can download the cropped image file.
+- **Technical Details:**
+  - Cropped images are transformed into a special format (BLOB) and sent to the server (Express.js).
+  - The server then serves these images as static files for the frontend.
+
+> **Example Scenario:**
+>
+> ![New User Profile Page](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/image-crop-001-new-user.png?raw=true)
+>
+> - A new user's profile page without a picture.
+>
+> ![Click Upload Button](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/image-crop-002-edit-button.png?raw=true)
+>
+> - Clicking the 'Upload' button to add a picture.
+>
+> ![Drop Image File In Dropzone](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/image-crop-003-drag-n-drop-image-file-.png?raw=true)
+>
+> - Dragging and dropping an image into the provided area.
+>
+> ![Crop Profile Picture](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/image-crop-005-Custom-cropping-and-preview-.png?raw=true)
+>
+> - The cropped image is previewed, and the user can adjust the crop.
+>
+> ![Set Crop To Download](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/image-crop-006-Generate-Downloadable-File-From-Blob.png?raw=true)
+>
+> - Choosing the desired crop and generating a downloadable PNG file.
+
+**Creating and Downloading a Cropped Image:**
+
+1. **After clicking 'Download Cropped Image':**
+   - A special file (Blob) is created from the previewed canvas using the canvas API.
+   - This Blob file is a raw data representation of the cropped image.
 
 ```javascript
-import { Image } from "../models/imageModel.js";
-import express from "express";
-import mongoose from "mongoose";
-import multer from "multer";
-
-const router = express.Router();
-
-// Create Multer storage configuration
-const storage = multer.diskStorage({
-  // `destination` is the folder where the uploaded file will be stored.
-  destination(request, file, callback) {
-    callback(null, "./public/uploads/images");
-  },
-
-  fileFilter(request, file, callback) {
-    // Accept images only.
-    if (!file.originalname.match(/\.(jpg|jpeg|png|gif)$/)) {
-      // Send status 400 response if the file is not an image and a (error) message to inform the client.
-      return callback(new Error("Only images allowed!"));
-    }
-    // Image file is accepted. Pass `true` to the callback.
-    callback(null, true);
-  },
-
-  // Filename is the name of the uploaded file.
-  filename(request, file, callback) {
-    // The file name will be the original name of the uploaded file with a timestamp.
-    const fileName = file.originalname.split(".")[0];
-    const fileExtension = file.originalname.split(".")[1];
-    const timestamp = Date.now();
-    // `callback` is used to pass the file name to multer.
-    callback(null, `${fileName}-${timestamp}.${fileExtension}`);
-  },
-});
-
-// Create multer instance with the storage configuration.
-const upload = multer({ storage });
-
-// The POST image upload route uses Multer middleware as you can see, the Multer object is provided as second argument.
-// Multer will first process the request and pass on the result to the 3rd argument function of the route
-router.post("/image", upload.single("image"), async (request, response) => {
-  if (!request.file) {
-    console.log("No image file. `request`: ", request);
-
-    return response.status(400).send({
-      message: "No image uploaded.",
-    });
+// JavaScript function to create a blob from the canvas and download it as a PNG file
+function generateDownload(canvas, crop) {
+  if (!crop || !canvas) {
+    return;
   }
 
-  // Prepare response object to send to client with image path and database Image._id.
-  const responseObj = {
-    message: "Image uploaded successfully!",
-    imagePath: request.file.path,
-    imageId: new mongoose.Types.ObjectId(),
-  };
+  canvas.toBlob(
+    (blob) => {
+      const previewUrl = window.URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
 
-  // Create Instance of Image model with the image path to safe as document in the MongoDB Image collection
-  const image = new Image({
-    path: request.file.path,
-  });
+      anchor.download = "cropPreview.png";
+      anchor.href = URL.createObjectURL(blob);
+      anchor.click();
 
-  // Save new Image document to database
-  await image
-    .save()
-    .then((result) => {
-      responseObj.imageId = result._id;
-    })
-    .catch((error) =>
-      response.status(500).send({
-        message: `Error saving image to database! ${error.message}`,
-      })
-    );
-
-  return response.status(200).send(responseObj);
-});
-
-export default router;
+      window.URL.revokeObjectURL(previewUrl);
+    },
+    "image/png",
+    1
+  );
+}
 ```
 
-After successfully saving the new Image entry (document) to the database, MongoDB responds with the Image document ID, which will immediately be saved to the User document(of the currently logged in user of course) so it will be always be certain where the image is. Securely saved on the backend server with the file location saved to the database with it's Image ID saved in the corresponding User document.
+2. **Result after Download:**
+   - A PNG file is downloaded with the cropped image.
 
-#### Express.static() as CDN
+![Download PNG Cropped Image Result](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/image-crop-007-result-downloaded-cropped-image-png.png?raw=true)
 
-The image is served by ExpressJS which means this backend is also the CDN. Because of this intentional set up,the client server will always be clean of accumulating images and any other kind of files and trash and will the heavy duty of handling large file with a lot of data rest on the backend where a performance impact would have a lot less impact on the U(ser)X(perience).
+3. **Uploading the Cropped Image:**
+   - When the user clicks 'Upload' after cropping, a Blob binary object is generated.
+   - This Blob object is then written to an image file in PNG format.
+   - The image file is uploaded to the Express.js server.
 
-Express.js can serve static files using **Express.static("public_directory")**.
+```jsx
+// JavaScript function to save the cropped image to the server
+const saveProfileImage = (canvas, completedCrop) => {
+  if (!completedCrop || !canvas) {
+    return;
+  }
 
-**Source:** _[/backend/index.js](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/backend/index.js)_
+  canvas.toBlob(
+    (blob) => {
+      const formData = new FormData();
+      const file = new File([blob], "profile-picture.png");
+      formData.append("image", file);
 
-```javascript
-// Use .static() and configure the /public folder for hosting static resources as CDN for images and other files.
-app.use(express.static("public"));
+      axios
+        .post(`${BACKEND_URL}/upload/image`, formData, {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        })
+        .then((response) => {
+          // Update user profile picture information in the database
+          // and refresh the user's data on the frontend.
+        })
+        .catch((error) => {
+          // Handle any errors that may occur during the upload process.
+        });
+    },
+    "image/png",
+    1
+  );
+};
 ```
 
-> **Note:** All URL's to the files in the public directory have a similar URL structure. An image within the public static files directory with path **public_static_files_dir/uploads/images/137917151-1699497672476.jpg** can be accessed on URL _backend-server-domain.com/uploads/images/137917151-1699497672476.jpg_.
+4. **Backend Processing:**
+   - On the server side (Express.js), the uploaded image is handled using Multer.
+   - The file is named, given a destination, and stored in the "/public/uploads/images" folder.
+   - The server responds with details about the uploaded image.
+
+```jsx
+// Express.js route for handling image uploads
+router.post(
+  "/image",
+  apiLimiter,
+  upload.single("image"),
+  async (request, response) => {
+    // If the file upload was successful, the file will be stored in the "uploads/images" folder.
+    // A response is sent back to the client with image path, URL, and database Image._id.
+  }
+);
+```
+
+5. **Result after Uploading:**
+   - The user's profile picture is updated and utilized.
+
+![Upload Cropped Image Button Click](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/image-crop-009-profile-image-set.png?raw=true)
+
+## Simplified Explanation:
+
+**Improvements in the System:**
+
+### Professions in Company Schema
+
+- **New Company Information:**
+  - Added a spot for "professions" in the company details.
+  - Companies can now list their professions during sign-up.
+  - This enhances search results, making them more relevant and dynamic.
+
+### Storybook Integration
+
+- **Developer-Friendly Environment:**
+  - Set up Storybook for creating and testing components.
+  - Introduced initial components to Storybook for development and testing.
+
+### Testing
+
+- **Ensuring Quality:**
+  - Installed Jest and React-Testing-Library for thorough component testing.
+  - Work is ongoing to create tests for almost every component.
+
+### Animations
+
+- **Enhanced User Experience:**
+  - Introduced subtle animations for a more engaging interface.
+  - Notifications now have attention-grabbing animations:
+    - When an invite is pending, the user's name in the navigation bar wiggles.
+    - Dropdown menu has a lively "Invites" item that jumps, directing the user to pending invites.
+
+**Tailwind CSS Animation Tweaks:**
+
+- **More Joyful Animations:**
+  - Tweaked preinstalled Tailwind animations for a livelier and more joyful feel.
+  - Examples include waving, bouncing, spinning, and ping animations.
+
+### Co-Ownership Invites
+
+- **Interactive Invitations:**
+  - Notification icon wiggles for co-ownership invites.
+  - Dynamically added "Invites" to the dropdown menu.
+  - Attention-grabbing jump animation for pending co-ownership invites.
+  - Users can accept or decline invites.
+  - After responding to all invites, users are redirected to a page listing the companies they now co-own.
+  - Implemented safety measures to avoid duplicate invitations and ensure unique co-ownership status.
+
+![Demo](https://github.com/ThomPoppins/MERN-Enterprise-Search/blob/main/screenshots/GIF/Invites-animation.gif?raw=true)
 
 ### User profile page and data structure
 
@@ -1285,7 +1409,7 @@ To run this application locally, follow these steps:
    - Add the following constant and export it:
 
      ```javascript
-     // frontend/config.js
+     // frotend/config.js
      export const BACKEND_URL = "http://localhost:5555";
      // Disable company validation by KVK API (If you want to test the KVK company validation, mail me at thompoppins@gmail.com for
      // instructions how to set this up.)
